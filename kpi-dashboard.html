@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>KPI dashboard | Albana Skeja</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive KPI dashboard for a finance KPI model. Test company, synthetic public data."><meta property="og:type" content="website"><meta property="og:site_name" content="Albana Skeja"><meta property="og:title" content="KPI dashboard | Albana Skeja"><meta property="og:description" content="Interactive KPI dashboard for a finance KPI model. Test company, synthetic public data."><meta property="og:image" content="https://alba-sk.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=91cf3433"><link rel="stylesheet" href="kpi-dashboard.css"><script src="kpi-dashboard.js" defer></script></head><body>
+<div class="top"><div class="in"><b><a href="index.html">Albana Skeja</a></b><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="finance.html" aria-current="true">Finance</a><a href="data-science.html">Data Science</a><a href="research.html">Research</a></nav><a class="btn main" href="about.html#contact">Contact</a></div></div>
+<main class="kd-main">
+<header class="kd-head">
+<p class="kd-back"><a href="finance.html#kpi">Back to the KPI model</a></p>
+<h1>KPI dashboard</h1><p class="kd-meta" id="kd-meta"></p>
+<p class="kd-datanote" id="kd-datanote"></p>
+</header>
+<noscript><p class="kd-alert">This dashboard needs JavaScript to read its data files.</p></noscript>
+<div id="kd-errors" role="alert"></div>
+<p id="kd-loading" class="kd-soft">Loading the data files</p>
+<div id="kd-app" hidden>
+<section class="kd-x-wrap" aria-labelledby="kd-x-t1">
+  <div class="kd-x-top">
+    <div><h2 id="kd-x-t1">Three futures of an unpaid invoice</h2><p class="kd-x-tag" id="kd-x-tag"></p></div>
+    <button type="button" class="kd-x-play" id="kd-x-play">Replay the year</button>
+  </div>
+  <p class="kd-x-lead" id="kd-x-lead"></p>
+  <ul class="kd-x-pil" id="kd-x-pil" aria-label="KPIs on track by pillar"></ul>
+  <div class="kd-x-main">
+    <div role="group" class="kd-x-p" aria-label="Unpaid invoices ring">
+      <svg class="kd-x-ring" id="kd-x-ring" viewBox="8 8 324 324" aria-hidden="true"></svg>
+      <p class="kd-x-legend"><span><i style="height:16px;background:var(--got)"></i>Collected</span><span><i style="height:11px;background:var(--wait)"></i>Still waiting</span><span><i style="height:6px;background:var(--lost)"></i>Never paid</span><span><i style="height:3px;vertical-align:4px;background:var(--mark)"></i>Breaking point</span></p>
+      <p class="kd-x-legend" id="kd-x-each"></p>
+    </div>
+    <div class="kd-x-side">
+      <div class="kd-x-num">
+        <div class="kd-x-p" id="kd-x-nm-box"><span>Net margin</span><b id="kd-x-nm"></b><span id="kd-x-nm-s"></span></div>
+        <div class="kd-x-p"><span>Net profit</span><b id="kd-x-np"></b><span id="kd-x-np-s"></span></div>
+        <div class="kd-x-p"><span>Cash collected</span><b id="kd-x-got"></b><span>profit does not change</span></div>
+        <div class="kd-x-p"><span>Cash still tied up</span><b id="kd-x-wait"></b><span>of the 12-month increase</span></div>
+      </div>
+      <div role="group" class="kd-x-p" aria-label="Choose the future">
+        <div class="kd-x-sl" style="--c:var(--lost)"><div><label for="kd-x-l">Never paid</label><output id="kd-x-l-o" for="kd-x-l"></output></div><input type="range" id="kd-x-l" min="0" max="100" step="1" value="0"></div>
+        <div class="kd-x-sl" style="--c:var(--got)"><div><label for="kd-x-c">Collected</label><output id="kd-x-c-o" for="kd-x-c"></output></div><input type="range" id="kd-x-c" min="0" max="100" step="1" value="0"></div>
+        <div class="kd-x-btns"><button type="button" id="kd-x-b0">As reported</button><button type="button" id="kd-x-b1">Breaking point</button><button type="button" id="kd-x-b2">Safe zone</button><button type="button" id="kd-x-b3">All lost</button></div>
+      </div>
+      <div role="group" class="kd-x-p"><p class="kd-x-say" id="kd-x-say" aria-live="polite"></p></div>
+    </div>
+  </div>
+    <div class="kd-x-foot"><p>Scenario only. It does not change the reported results. Invoices still waiting are assumed to keep their full value. The cash figures leave out the effect of losses on tax payments.</p></div>
+</section>
+
+<section class="kd-sec" aria-labelledby="kd-pil-t">
+<h2 id="kd-pil-t">Results by pillar</h2>
+<p class="kd-lead" id="kd-pil-sum"></p>
+<div class="kd-filters" role="group" aria-label="Filters">
+<label>Pillar <select id="kd-f-pillar"></select></label>
+<label>Status <select id="kd-f-status"></select></label>
+<button type="button" class="btn" id="kd-reset">Reset filters</button></div>
+<div class="kd-tiles" id="kd-tiles"></div>
+</section>
+
+<section class="kd-sec" aria-labelledby="kd-ring-t">
+<h2 id="kd-ring-t">Every scored KPI</h2>
+<p class="kd-lead">Each bar is one KPI. Color and symbol show its status. Select a pillar to see what it measures, or use the arrow keys.</p>
+<div class="kd-ringwrap"><div class="kd-ringcol"><div id="kd-ring"></div><div id="kd-key"></div></div>
+<div class="kd-detail" id="kd-detail" aria-live="polite"></div></div>
+</section>
+
+<section class="kd-sec" aria-labelledby="kd-hero-t">
+<div class="kd-switch" id="kd-period" role="group" aria-label="Period shown" hidden></div>
+<div class="kd-hero" id="kd-hero"></div>
+</section>
+
+<section class="kd-sec kd-card" id="kd-sim" aria-labelledby="kd-sim-t"></section>
+
+<section class="kd-sec kd-folds" aria-label="More information">
+<details class="kd-fold kd-about"><summary>Data and limitations</summary>
+<ul>
+<li><b>Source</b>Invoices and payments come from a public synthetic dataset on Kaggle, <a href="https://www.kaggle.com/datasets/tharishreddy22/global-b2b-invoice-and-payments-dataset">Global B2B Invoice &amp; Payments Dataset</a> by tharishreddy22. The test company is not real.</li>
+<li><b>Assumptions</b>Costs such as payroll, overheads and tax are the author’s assumptions. Most targets are illustrative. <span id="kd-caution"></span></li>
+<li><b>Updates</b>The figures are a fixed snapshot of the model results. They change only when new files are uploaded.</li>
+</ul></details>
+<details class="kd-fold kd-about"><summary>Privacy and copyright</summary>
+<ul>
+<li><b>Privacy</b>This page sets no cookies and does not track you. Your selections stay in your browser. GitHub hosts the site and may log technical data, such as IP addresses, for security.</li>
+<li><b>Confidentiality</b>The page shows final results only. It holds no invoices, customer names or data from a real company.</li>
+<li><b>Copyright</b>© 2026 Albana Skeja. All rights reserved. The KPI model, dashboard design and texts may not be copied, changed or reused without written permission. You are welcome to share a link to this page. The public dataset belongs to its author.</li>
+</ul></details>
+<div class="act"><a class="btn main" href="about.html#contact">Contact me</a><a class="btn" href="finance.html#work-with-me">Request the model</a><a class="btn" href="kpi-summary.pdf">See the full report</a></div>
+</section>
+</div>
+</main>
+<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies or tracking. © 2026 Albana Skeja</small></div></footer>
+</body></html>

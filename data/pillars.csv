@@ -1,0 +1,6 @@
+pillar,description,on_track,watch,off_track
+Profitability,Does the company earn enough from what it sells?,2,2,1
+Cash,Does profit turn into money in the bank?,1,0,2
+Working capital,How much cash is locked in daily operations?,1,0,3
+Efficiency,How well does the company use its costs and serve its customers?,4,4,0
+Finance team,Can leaders trust the data behind their decisions?,4,0,0

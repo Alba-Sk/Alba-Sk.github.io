@@ -1,0 +1,23 @@
+key,value
+company_label,Global B2B
+prior_period,FY2024
+current_period,FY2025
+currency,USD
+scale,1000
+export_date,2026-12-25
+data_note,"Test company, synthetic public data. Costs are assumptions."
+dso_current,169.7
+dso_prior,66.7
+dso_target,30.0
+dso_status,Off track
+dso_note,"Days Sales Outstanding: the average unpaid customer balance, expressed in days of revenue. It does not show how long each customer took to pay."
+revenue_per_day,8395
+hero_message,"Unpaid invoices build up every month. This is a collection problem, not slower payment."
+hero_note,"The dataset starts with no opening receivables, so FY2024 DSO is understated and the two years are not fully comparable."
+margin_target,0.1
+margin_note,"Based on assumed operating costs of 1.2% of revenue. Illustrative, not typical of a real company."
+scenario_writeoff,863348
+scenario_reported_margin,0.2538
+scenario_margin,0.0312
+scenario_reported_profit,777783
+scenario_profit,95738
