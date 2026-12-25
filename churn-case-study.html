@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Telecom customer churn prediction | Albana Skeja</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Finance professional with a PhD in economics, 17 years of experience and applied data science skills."><meta property="og:type" content="website"><meta property="og:site_name" content="Albana Skeja"><meta property="og:title" content="Telecom customer churn prediction | Albana Skeja"><meta property="og:description" content="Finance professional with a PhD in economics, 17 years of experience and applied data science skills."><meta property="og:image" content="https://alba-sk.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=91cf3433"></head><body>
+<div class="top"><div class="in"><b><a href="index.html">Albana Skeja</a></b><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="finance.html">Finance</a><a href="data-science.html" aria-current="page">Data Science</a><a href="research.html">Research</a></nav><a class="btn main" href="about.html#contact">Contact</a></div></div>
+<main><header class="intro"><div class="in"><p class="back"><a href="data-science.html">Data Science</a></p><h1>Telecom customer churn prediction</h1></div></header><section><article class="case"><p class="lead">The objective of this project was to identify telecom customers at risk of cancellation, so that retention measures can be targeted. The model uses data on contracts, internet, landline, security, technical support and streaming services.</p>
+<ul class="nums"><li><b>93.33%</b>ROC AUC</li><li><b>88.20%</b>accuracy</li><li><b>81.82%</b>recall</li><li><b>75.74%</b>precision</li><li><b>78.66%</b>F1 score</li></ul>
+<h2>Method</h2><p>Data preparation included cleaning, treatment of missing values and feature selection. CatBoost was selected for its performance with categorical features. The model was validated by cross-validation, followed by hyperparameter tuning.</p>
+<pre tabindex="0"><code># Prepare the Pool for training and validation
+train_pool = Pool(features_resample, target_resample)
+valid_pool = Pool(features_valid, target_valid)
+
+# Define parameters for the CatBoost model (using params_cv defined earlier)
+params_cv = {
+    &#x27;iterations&#x27;: 2000,
+    &#x27;depth&#x27;: 6,
+    &#x27;learning_rate&#x27;: 0.03,
+    &#x27;l2_leaf_reg&#x27;: 5,
+    &#x27;loss_function&#x27;: &#x27;Logloss&#x27;,
+    &#x27;eval_metric&#x27;: &#x27;AUC&#x27;,
+    &#x27;random_seed&#x27;: 42,
+    &#x27;verbose&#x27;: 0
+}
+# Train final model on the resampled dataset with evaluation set
+final_model = CatBoostClassifier(**params_cv)</code></pre>
+<h2>Results</h2><p>The model identifies about 82% of the customers who leave. About 76% of the customers it flags are true cases of churn, so most retention offers would reach customers at risk.</p>
+<figure><img src="img/churn.webp" alt="Charts comparing monthly charges, tenure and expected total for customers who left and stayed"></figure>
+<h2>Recommendations</h2><ul><li><b>Targeted retention.</b> Personalized offers, discounts or additional services for the customers identified by the model.</li><li><b>Resource allocation.</b> Priority for customers at risk in marketing and customer service budgets.</li><li><b>Customer feedback.</b> Systematic feedback from former customers to identify and correct common problems.</li><li><b>Model monitoring.</b> Regular evaluation and retraining on new data, because customer behavior changes.</li></ul><div class="go"><a class="btn main" href="data-science.html">More data projects</a></div></article></section></main>
+<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies or tracking. The contact form is sent through Formspree. Articles and slides are shared for reading. Please cite the source if you use them. © 2026 Albana Skeja</small></div></footer>
+</body></html>

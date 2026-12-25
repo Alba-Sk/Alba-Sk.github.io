@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Age estimation from photos | Albana Skeja</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Finance professional with a PhD in economics, 17 years of experience and applied data science skills."><meta property="og:type" content="website"><meta property="og:site_name" content="Albana Skeja"><meta property="og:title" content="Age estimation from photos | Albana Skeja"><meta property="og:description" content="Finance professional with a PhD in economics, 17 years of experience and applied data science skills."><meta property="og:image" content="https://alba-sk.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=91cf3433"></head><body>
+<div class="top"><div class="in"><b><a href="index.html">Albana Skeja</a></b><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="finance.html">Finance</a><a href="data-science.html" aria-current="page">Data Science</a><a href="research.html">Research</a></nav><a class="btn main" href="about.html#contact">Contact</a></div></div>
+<main><header class="intro"><div class="in"><p class="back"><a href="data-science.html">Data Science</a></p><h1>Age estimation from photos</h1></div></header><section><article class="case"><p class="lead">The objective of this project was to support the supermarket chain Good Seed in preventing alcohol sales to minors. The model estimates a customer’s age from a photo taken at checkout.</p>
+<ul class="nums"><li><b>6.64 years</b>best validation error (MAE), epoch 17</li><li><b>7.65 years</b>final validation error (MAE)</li><li><b>3.18 years</b>final training error (MAE)</li></ul>
+<h2>Method</h2><p>The model uses ResNet50, a convolutional neural network pretrained on ImageNet, with additional layers for age regression. It was trained for 20 epochs and evaluated by mean absolute error (MAE).</p>
+<pre tabindex="0"><code># function to create the model
+def create_model(input_shape):
+    
+    &quot;&quot;&quot;
+    It defines the model
+    &quot;&quot;&quot;
+    
+    backbone_model = ResNet50(weights=&#x27;imagenet&#x27;, include_top=False, input_shape=input_shape)
+    
+    model = Sequential([
+        backbone_model,
+        GlobalAveragePooling2D(),
+        Dense(128, activation=&#x27;relu&#x27;),
+        Dropout(0.5),
+        Dense(1, activation=&#x27;linear&#x27;) # regression output, age prediction
+    ])
+    model.compile(optimizer=Adam(learning_rate=0.0001),
+                 loss=&#x27;mean_squared_error&#x27;,
+                 metrics=&#x27;mae&#x27;)
+
+    return model</code></pre>
+<h2>Results</h2><p>Training error decreased from 7.43 to 3.18 years, while validation error fluctuated after epoch 10 and ended at 7.65 years. This gap indicates overfitting.</p>
+<figure><img src="img/age.webp" alt="Age distributions for three age groups"></figure>
+<h2>Limitations and recommendations</h2><p>A mean error of 6 to 7 years is too large for an automatic sales decision. The model could support staff by indicating when to request identification. A larger and more varied set of photos would be needed to improve its performance on new customers.</p><div class="go"><a class="btn main" href="data-science.html">More data projects</a></div></article></section></main>
+<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies or tracking. The contact form is sent through Formspree. Articles and slides are shared for reading. Please cite the source if you use them. © 2026 Albana Skeja</small></div></footer>
+</body></html>
